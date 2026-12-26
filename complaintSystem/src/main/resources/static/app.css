@@ -1,0 +1,390 @@
+:root {
+  --ink: #142e31;
+  --muted: #52696b;
+  --green: #006554;
+  --line: #d7e1df;
+  --paper: #f6f8f7;
+  --soft: #e2f3eb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+main,
+nav,
+footer {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+nav,
+.split,
+.brand,
+#nav,
+.row,
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav,
+.split {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+nav {
+  min-height: 80px;
+  padding: 12px 0;
+}
+.brand {
+  font-weight: 790;
+  letter-spacing: -1px;
+  font-size: 25px;
+}
+#nav,
+.row,
+.filters {
+  flex-wrap: wrap;
+}
+a,
+.link {
+  color: var(--green);
+  font-weight: 650;
+}
+a {
+  text-underline-offset: 4px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  background: white;
+}
+button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  transition: 0.15s;
+}
+button:hover {
+  border-color: var(--green);
+  background: var(--soft);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+  padding: 12px 19px;
+}
+button.primary:hover {
+  background: #004c40;
+}
+.link {
+  border: 0;
+  background: none;
+  padding: 6px;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 400;
+}
+select {
+  height: 46px;
+  font: 15px/1.2 sans-serif;
+  padding: 0 35px 0 13px;
+  appearance: none;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%23142e31' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center;
+}
+:focus-visible {
+  outline: 3px solid #53ad97;
+  outline-offset: 2px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 680;
+}
+form {
+  display: grid;
+  gap: 15px;
+}
+textarea {
+  min-height: 102px;
+  resize: vertical;
+}
+main {
+  min-height: calc(100vh - 185px);
+  padding: 42px 0;
+}
+footer {
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.welcome {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 8%;
+  align-items: center;
+  padding: 24px 3%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 34px;
+  letter-spacing: -1.4px;
+  line-height: 1.13;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 16px;
+}
+p,
+small {
+  color: var(--muted);
+}
+small {
+  font-size: 13px;
+}
+.hero h1 {
+  font-size: clamp(38px, 4.4vw, 60px);
+  letter-spacing: -2.4px;
+  margin: 14px 0 20px;
+}
+.hero p {
+  font-size: 18px;
+  max-width: 440px;
+}
+.hero svg {
+  width: 100%;
+  margin-top: 24px;
+  display: block;
+}
+em {
+  font-style: normal;
+  color: var(--green);
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--green);
+  letter-spacing: 1.8px;
+}
+.panel,
+dialog {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 36px #16463808;
+}
+.panel form,
+.panel h2 {
+  margin-bottom: 18px;
+}
+.demo {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.demo .row {
+  gap: 6px;
+  margin: 12px 0;
+}
+.demo button {
+  flex: 1;
+  padding: 9px 8px;
+  font-size: 13px;
+}
+.filters {
+  margin: 26px 0 16px;
+}
+.filters input {
+  flex: 2;
+  min-width: 175px;
+}
+.filters select {
+  flex: 1;
+  min-width: 148px;
+}
+#results {
+  display: grid;
+  gap: 10px;
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 85px 1fr 150px;
+  gap: 16px;
+  text-align: left;
+  padding: 19px;
+  align-items: center;
+  font-weight: 500;
+}
+.ticket div,
+#nav,
+.row,
+.split {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ticket strong {
+  font-size: 17px;
+  display: block;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.badge {
+  background: #fff2d6;
+  color: #834906;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  justify-self: end;
+}
+.RESOLVED {
+  color: #0a614a;
+  background: var(--soft);
+}
+.IN_PROGRESS {
+  color: #255791;
+  background: #e6f1ff;
+}
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+.empty p {
+  margin-top: 10px;
+}
+dialog {
+  color: var(--ink);
+  width: min(590px, 95%);
+  max-height: 90dvh;
+  padding: 25px;
+}
+dialog::backdrop {
+  background: #071e2480;
+}
+dialog .split:first-child {
+  margin-bottom: 20px;
+}
+dialog p,
+dialog h3 {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+dialog form,
+.section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.timeline {
+  margin: 15px 0 0 5px;
+  padding: 0 0 0 28px;
+  border-left: 2px solid var(--line);
+}
+.timeline li {
+  margin: 14px 0;
+}
+.timeline li::marker {
+  color: var(--green);
+}
+.timeline p {
+  font-size: 14px;
+  margin: 3px 0;
+}
+#message,
+.error {
+  background: #ffe9e7;
+  color: #862315;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+#message {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  width: max-content;
+}
+@media (max-width: 760px) {
+  .welcome {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 0;
+  }
+  .hero svg {
+    display: none;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .hero h1 {
+    font-size: 39px;
+    margin: 8px 0 13px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  main {
+    padding: 26px 0;
+  }
+  .ticket {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 15px;
+  }
+  .ticket div {
+    grid-row: 2;
+    grid-column: 1/3;
+  }
+  .ticket .badge {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #nav {
+    gap: 7px;
+  }
+  .split h1 {
+    font-size: 28px;
+  }
+  dialog {
+    padding: 18px;
+  }
+}

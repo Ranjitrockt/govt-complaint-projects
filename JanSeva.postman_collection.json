@@ -1,0 +1,298 @@
+{
+  "info": {
+    "name": "JanSeva | Local complaint walkthrough",
+    "description": "Start the local demo, then run the collection in order. Each run creates a new example complaint. The credentials work only with the local demo accounts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sign in as citizen",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"citizen@demo.test\",\n  \"password\": \"Demo-local-2026\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Role\", () => pm.expect(data.user.role).to.eql(\"CITIZEN\"));",
+              "pm.collectionVariables.set(\"citizenToken\", data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Report a pothole",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/complaints",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{citizenToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Pothole near the bus stand\",\n  \"category\": \"ROADS\",\n  \"district\": \"Buxar\",\n  \"description\": \"A large pothole is blocking the east lane near the bus stand.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "pm.test(\"Assigned automatically\", () => pm.expect(data.officer).to.be.a(\"string\"));",
+              "pm.collectionVariables.set(\"ticketId\", String(data.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read the timeline",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/complaints/{{ticketId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{citizenToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Pending\", () => pm.expect(data.ticket.status).to.eql(\"PENDING\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in as officer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"officer@demo.test\",\n  \"password\": \"Demo-local-2026\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Role\", () => pm.expect(data.user.role).to.eql(\"OFFICER\"));",
+              "pm.collectionVariables.set(\"officerToken\", data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Start work",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/complaints/{{ticketId}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{officerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"note\": \"A road crew inspected the site.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Started\", () => pm.expect(data.status).to.eql(\"IN_PROGRESS\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resolve",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/complaints/{{ticketId}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{officerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"RESOLVED\",\n  \"note\": \"The road has been repaired.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Resolved\", () => pm.expect(data.status).to.eql(\"RESOLVED\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leave citizen feedback",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/complaints/{{ticketId}}/rating",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{citizenToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stars\": 5,\n  \"feedback\": \"The road is clear now.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify the result",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/complaints/{{ticketId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{citizenToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Rated\", () => pm.expect(data.rating.stars).to.eql(5));",
+              "pm.collectionVariables.unset(\"citizenToken\");",
+              "pm.collectionVariables.unset(\"officerToken\");",
+              "pm.collectionVariables.unset(\"ticketId\");"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
